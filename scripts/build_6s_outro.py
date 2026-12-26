@@ -2,7 +2,7 @@
 
 Same visual language as kestrel_5s_news_intro_whatsapp.mp4, highlighting:
 - Hardware prototype build in progress: 40% complete (animated progress bar)
-- Kestrel lockup + Team Battlewell Tetras + Theme 3 PanIIT Odisha Summit 2027
+- Kestrel lockup + Team Battleworld Tetras + Theme 3 PanIIT Odisha Summit 2027
 """
 
 from __future__ import annotations
@@ -179,7 +179,7 @@ def main() -> None:
         tgw = d.textlength(tag, font=FONT_TAG)
         d.text((W // 2 - tgw / 2, 286 + dy_title), tag, font=FONT_TAG, fill=(245, 158, 11, ta))
 
-        team = "TEAM BATTLEWELL TETRAS"
+        team = "TEAM BATTLEWORLD TETRAS"
         tmw = d.textlength(team, font=FONT_TEAM)
         d.text((W // 2 - tmw / 2, 342 + dy_title), team, font=FONT_TEAM, fill=(148, 163, 184, ta))
 

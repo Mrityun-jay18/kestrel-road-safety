@@ -519,12 +519,12 @@ def build_pdf() -> Path:
     story.append(Spacer(1, 12 * mm))
 
     # Team Table on Cover
-    team_header = Paragraph("<b>TEAM MEMBERS &amp; ROLES</b>", st["kicker"])
+    team_header = Paragraph("<b>TEAM BATTLEWORLD TETRAS — MEMBERS &amp; ROLES</b>", st["kicker"])
     story.append(team_header)
     cover_team_rows = [
         ["Girish M", "Embedded Engineer & IoT Engineer"],
         ["Arun Kumar PV", "Embedded Engineer & IoT Engineer"],
-        ["Mrityun Jay G", "Embedded Engineer & IoT Engineer"],
+        ["Mrityun Jay G (Team Leader)", "Embedded Engineer & IoT Engineer"],
         [
             "Abishek Mathivanan",
             "ML Trainer, ML Tester, AI Engineer, Frontend Developer, Backend Developer, Vibe-Coder, Marketing Analyst & Entrepreneur",
@@ -1139,7 +1139,7 @@ def build_pdf() -> Path:
     team_rows = [
         ["Girish M", "Embedded Engineer & IoT Engineer", "ESP32-S3 firmware, sensor interfacing (INMP441, MPU6050, LD2410), power/brownout design & SX1262 IN865 LoRa integration."],
         ["Arun Kumar PV", "Embedded Engineer & IoT Engineer", "Hardware architecture, legacy DVR HDMI-to-USB integration, enclosure weatherproofing, field wiring & hardware-in-loop testing."],
-        ["Mrityun Jay G", "Embedded Engineer & IoT Engineer", "IoT telemetry framing, Raspberry Pi 4 secondary edge setup, watchdog reliability, WPC IN865 compliance & hardware BOM validation."],
+        ["Mrityun Jay G (Team Leader)", "Team Leader, Embedded Engineer & IoT Engineer", "Team coordination, IoT telemetry framing, Raspberry Pi 4 secondary edge setup, watchdog reliability, WPC IN865 compliance & hardware BOM validation."],
         [
             "Abishek Mathivanan",
             "ML Trainer, ML Tester, AI Engineer, Frontend Developer, Backend Developer, Vibe-Coder, Marketing Analyst & Entrepreneur",
