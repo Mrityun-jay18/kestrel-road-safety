@@ -132,10 +132,10 @@ All current metrics are from **synthetic tests only — not field validation on 
 
 | Member | Role | Responsibility |
 |---|---|---|
-| **Mrityun Jay G** | **Team Leader** · Embedded & IoT | Telemetry, Pi 4 setup, reliability, radio compliance, BOM |
-| **Girish M** | Embedded & IoT | `ESP32-S3` firmware, sensors, power, LoRa |
-| **Arun Kumar PV** | Embedded & IoT | Hardware architecture, DVR integration, enclosure, field testing |
-| **Abishek Mathivanan** | AI & Software | Fusion pipeline, evaluation, backend, dashboard, privacy design |
+| **Mrityun Jay G** | **Team Lead & Hardware Systems Engineer** | Hardware architecture, Pi 4 setup, telemetry, reliability, radio compliance, BOM |
+| **Girish M** | **Firmware & RF Telemetry Developer** | `ESP32-S3` firmware, sensors, power, LoRa, DVR integration, enclosure |
+| **Arun Kumar PV** | **Dashboard & Privacy Engineering Lead** | Web dashboard, operator review UI, DPDP privacy & audit-chain design |
+| **Abishek Mathivanan** | **AI/ML & Backend Systems Engineer** | Fusion pipeline, ML severity, Dijkstra routing, backend, evaluation |
 
 ---
 

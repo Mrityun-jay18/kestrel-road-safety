@@ -522,13 +522,10 @@ def build_pdf() -> Path:
     team_header = Paragraph("<b>TEAM BATTLEWORLD TETRAS — MEMBERS &amp; ROLES</b>", st["kicker"])
     story.append(team_header)
     cover_team_rows = [
-        ["Girish M", "Embedded Engineer & IoT Engineer"],
-        ["Arun Kumar PV", "Embedded Engineer & IoT Engineer"],
-        ["Mrityun Jay G (Team Leader)", "Embedded Engineer & IoT Engineer"],
-        [
-            "Abishek Mathivanan",
-            "ML Trainer, ML Tester, AI Engineer, Frontend Developer, Backend Developer, Vibe-Coder, Marketing Analyst & Entrepreneur",
-        ],
+        ["Mrityun Jay G", "Team Lead & Hardware Systems Engineer"],
+        ["Girish M", "Firmware & RF Telemetry Developer"],
+        ["Arun Kumar PV", "Dashboard & Privacy Engineering Lead"],
+        ["Abishek Mathivanan", "AI/ML & Backend Systems Engineer"],
     ]
     cover_team = Table(
         [[Paragraph(f"<b>{n}</b>", st["small_light_bold"]), Paragraph(r, st["small_light"])] for n, r in cover_team_rows],
@@ -1137,14 +1134,10 @@ def build_pdf() -> Path:
 
     story.append(Paragraph("Team Members & Roles", st["h2"]))
     team_rows = [
-        ["Girish M", "Embedded Engineer & IoT Engineer", "ESP32-S3 firmware, sensor interfacing (INMP441, MPU6050, LD2410), power/brownout design & SX1262 IN865 LoRa integration."],
-        ["Arun Kumar PV", "Embedded Engineer & IoT Engineer", "Hardware architecture, legacy DVR HDMI-to-USB integration, enclosure weatherproofing, field wiring & hardware-in-loop testing."],
-        ["Mrityun Jay G (Team Leader)", "Team Leader, Embedded Engineer & IoT Engineer", "Team coordination, IoT telemetry framing, Raspberry Pi 4 secondary edge setup, watchdog reliability, WPC IN865 compliance & hardware BOM validation."],
-        [
-            "Abishek Mathivanan",
-            "ML Trainer, ML Tester, AI Engineer, Frontend Developer, Backend Developer, Vibe-Coder, Marketing Analyst & Entrepreneur",
-            "End-to-end software pipeline, audio/vision fusion & evaluation, FastAPI backend & web dashboard, DPDP compliance design, pitch strategy & go-to-market analysis.",
-        ],
+        ["Mrityun Jay G", "Team Lead & Hardware Systems Engineer", "Team coordination, hardware architecture, Raspberry Pi 4 secondary edge setup, IoT telemetry, watchdog reliability, WPC IN865 compliance & BOM validation."],
+        ["Girish M", "Firmware & RF Telemetry Developer", "ESP32-S3 firmware, sensor interfacing (INMP441, MPU6050, LD2410), power/brownout design, SX1262 IN865 LoRa, DVR integration & IP65 enclosure."],
+        ["Arun Kumar PV", "Dashboard & Privacy Engineering Lead", "Web dashboard, operator review UI, DPDP Rules 2025 edge privacy workflows & SHA-256 hash-chained audit design."],
+        ["Abishek Mathivanan", "AI/ML & Backend Systems Engineer", "Health-gated fusion pipeline, ML severity classifier, Dijkstra hospital routing, FastAPI backend & benchmark evaluation."],
     ]
     story.append(
         styled_table(
