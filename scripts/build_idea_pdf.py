@@ -661,7 +661,7 @@ def build_pdf() -> Path:
             "existing CCTV or village DVR as a compact two-stage retrofit node. Stage 1 is an always-on, "
             "ultra-low-power <b>ESP32-S3</b> pole trigger that continuously listens for road-crash acoustics, "
             "monitors pole shock/tilt, and gates wake-up alerts. Stage 2 is a secondary vision node "
-            "(our teammate's <b>Raspberry Pi 4</b> for the PoC, or a <b>Raspberry Pi Zero 2 W</b> in "
+            "(team-owned <b>Raspberry Pi 4</b> for the PoC, or a <b>Raspberry Pi Zero 2 W</b> in "
             "standalone field deployments) that manages the rolling 10-second RAM buffer, checks camera "
             "visibility, verifies stopped wreckage, blurs faces/number plates, and dispatches alerts.",
             st["body"],
@@ -963,7 +963,7 @@ def build_pdf() -> Path:
             "Kestrel is designed from the ground up to stay affordable for district-level blackspot "
             "retrofits. The table below lists every component required for the <b>Stage-1 pole trigger</b>, "
             "the <b>optional analog-DVR and cellular add-ons</b>, and the <b>Stage-2 vision node</b> "
-            "(using our teammate's already-owned Raspberry Pi 4 for the PoC, or a Pi Zero 2 W for standalone "
+            "(using existing team-owned Raspberry Pi 4 hardware for the PoC, or a Pi Zero 2 W for standalone "
             "field rollout). <i>Note: Radio, GSM, IMU, and mmWave modules are simulated in the Dec 26 PoC "
             "software; physical assembly follows the Dec 28 shortlist.</i>",
             st["body"],
@@ -981,7 +981,7 @@ def build_pdf() -> Path:
         ["Enclosure, Buck, Caps, Surge", "IP65 weatherproof box, TVS surge protection, windscreen, mounts", "Rs. 650–Rs. 950", "Protect 12V solar/mains rural rails against monsoon surges"],
         ["Stage-1 Total (w/o LTE)", "ESP32-S3 + Mic + IMU + Radar + SX1262 + Enclosure/Power", "Rs. 2,500–Rs. 3,900", "Comfortably under Rs. 5,000 INR budget"],
         ["Stage-1 Total (w/ LTE + DVR)", "Careful bare-module sourcing keeps total ≤ Rs. 5,000", "Rs. 4,300–Rs. 5,900", "Drop optional radar/dongle or use bare modules to hold ≤ Rs. 5,000"],
-        ["Raspberry Pi 4 (Secondary)", "Stage-2 PoC vision node: 10s RAM buffer, dwell, DPDP blur, web UI", "Rs. 0 (Owned)", "Teammate's hardware; standalone field swap: Pi Zero 2 W (~Rs. 1,999)"],
+        ["Raspberry Pi 4 (Secondary)", "Stage-2 PoC vision node: 10s RAM buffer, dwell, DPDP blur, web UI", "Rs. 0 (Owned)", "Team-owned existing hardware; standalone field swap: Pi Zero 2 W (~Rs. 1,999)"],
         ["Fixed-Pole GPS Module", "REMOVED — not needed on a stationary highway pole", "Rs. 0 (Saved)", "Static chainage + lat/lon stored in flash once (saves Rs. 400–Rs. 700)"],
     ]
     story.append(

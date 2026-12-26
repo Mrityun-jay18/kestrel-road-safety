@@ -1,6 +1,6 @@
 # EchoNet-X v2 — Field-Node Hardware BOM (Under ₹5,000 INR)
 
-> **Honesty Boundary:** In the December 26, 2026 PoC repository, ALL radio, GSM, IMU, and mmWave radar modules are **SIMULATED** (`SIMULATED_TRANSPORT`). The software pipeline runs LIVE on a Windows laptop and a Raspberry Pi 4 (friend's hardware, secondary vision node). Zero fake hardware claims.
+> **Honesty Boundary:** In the December 26, 2026 PoC repository, ALL radio, GSM, IMU, and mmWave radar modules are **SIMULATED** (`SIMULATED_TRANSPORT`). The software pipeline runs LIVE on a Windows laptop and a team-owned Raspberry Pi 4 (existing hardware, secondary vision node). Zero fake hardware claims.
 
 ## Primary Target: Non-ATMS State Highways & Rural District Blackspots
 
@@ -25,7 +25,7 @@ This node retrofits **existing legacy village/panchayat DVRs and non-ATMS distri
 In the August 2026 PDF, every pole carried a dedicated GPS module. On a **fixed highway pole**, continuously powering a GPS receiver wastes BOM cost, enclosure space, and power budget for coordinates that never move. **EchoNet-X v2 stores static chainage + WGS84 lat/lon in flash at installation** (e.g., `NH-16 km 391.4, 20.182500, 85.616400`), saving ₹400–₹700 and eliminating GPS cold-start lock failures during outages.
 
 ## Secondary Vision Node (Stage-2 Verification)
-- **PoC:** Friend's **Raspberry Pi 4** (already owned, ₹0 spent) running the full Python PoC + FastAPI dashboard + OpenCV motion/dwell/blur pipeline.
+- **PoC:** Team-owned **Raspberry Pi 4** (existing hardware, Rs. 0 incremental cost) running the full Python PoC + FastAPI dashboard + OpenCV motion/dwell/blur pipeline.
 - **Standalone Field Swap:** **Raspberry Pi Zero 2 W (~₹1,999 INR)** for low-cost Stage-2 clip capture triggered over GPIO/UART by the ESP32-S3 only when an anomaly crosses Stage-1 gating.
 
 ## Power & Wiring Checklist (A7670C + ESP32-S3)

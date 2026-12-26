@@ -150,7 +150,7 @@ See [`docs/HARDWARE_BOM.md`](docs/HARDWARE_BOM.md) for full wiring diagrams & ca
 - **`ESP32-S3` (N8R8/N16R8)** primary Stage-1 trigger + **`INMP441`** (120 dB SPL AOP bench proxy w/ windscreen & clipping guard) + **`MPU6050`** impact/tilt + **`HLK-LD2410`** near-zone proxy + **`SX1262` IN865** (865–868 MHz Table II 500 mW e.r.p. w/ APC)
 - Optional **`A7670C` 4G Cat-1 LTE** (**mandatory 3A buck converter + 1000 µF bulk cap** + check GNSS suffix!)
 - Optional **₹300–₹600 HDMI-to-USB dongle** to tap legacy panchayat/village DVRs
-- Friend's **Raspberry Pi 4** as secondary Stage-2 vision node (`Pi Zero 2 W` ~₹1,999 standalone swap)
+- Team-owned **Raspberry Pi 4** as secondary Stage-2 vision node (`Pi Zero 2 W` ~₹1,999 standalone swap)
 
 ---
 
