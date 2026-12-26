@@ -1,4 +1,4 @@
-# EchoNet-X v2 — Field-Node Hardware BOM (Under ₹5,000 INR)
+# Kestrel — Field-Node Hardware BOM (Under ₹5,000 INR)
 
 > **Honesty Boundary:** In the December 26, 2026 PoC repository, ALL radio, GSM, IMU, and mmWave radar modules are **SIMULATED** (`SIMULATED_TRANSPORT`). The software pipeline runs LIVE on a Windows laptop and a team-owned Raspberry Pi 4 (existing hardware, secondary vision node). Zero fake hardware claims.
 
@@ -22,7 +22,7 @@ This node retrofits **existing legacy village/panchayat DVRs and non-ATMS distri
 | **Estimated Stage-1 Total (with A7670C dev board + Dongle)** | | **₹4,300–₹5,900** | Stays **≤₹5,000 INR** if skipping optional radar/dongle or sourcing bare `A7670C` + `SX1262` modules carefully |
 
 ## Why We Removed the Fixed-Pole GPS Module
-In the August 2026 PDF, every pole carried a dedicated GPS module. On a **fixed highway pole**, continuously powering a GPS receiver wastes BOM cost, enclosure space, and power budget for coordinates that never move. **EchoNet-X v2 stores static chainage + WGS84 lat/lon in flash at installation** (e.g., `NH-16 km 391.4, 20.182500, 85.616400`), saving ₹400–₹700 and eliminating GPS cold-start lock failures during outages.
+In the August 2026 PDF, every pole carried a dedicated GPS module. On a **fixed highway pole**, continuously powering a GPS receiver wastes BOM cost, enclosure space, and power budget for coordinates that never move. **Kestrel stores static chainage + WGS84 lat/lon in flash at installation** (e.g., `NH-16 km 391.4, 20.182500, 85.616400`), saving ₹400–₹700 and eliminating GPS cold-start lock failures during outages.
 
 ## Secondary Vision Node (Stage-2 Verification)
 - **PoC:** Team-owned **Raspberry Pi 4** (existing hardware, Rs. 0 incremental cost) running the full Python PoC + FastAPI dashboard + OpenCV motion/dwell/blur pipeline.

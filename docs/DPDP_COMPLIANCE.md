@@ -1,7 +1,7 @@
 # DPDP Rules 2025 — Edge Privacy & Audit Compliance Note
 
 > **Enforcement Deadline:** **May 13, 2027** (DPDP Rules 2025).
-> **Why This Matters for EchoNet-X v2:** While public government agencies may evaluate Section 7 sovereign/statutory exemptions on a legal-counsel basis, **private and PPP highway/toll concessionaires do NOT receive automatic Section 7 exemption**. Designing privacy-by-default at the edge enables both deployment tracks.
+> **Why This Matters for Kestrel:** While public government agencies may evaluate Section 7 sovereign/statutory exemptions on a legal-counsel basis, **private and PPP highway/toll concessionaires do NOT receive automatic Section 7 exemption**. Designing privacy-by-default at the edge enables both deployment tracks.
 
 ## Implemented Controls in This PoC (`echonet_x/privacy.py`)
 

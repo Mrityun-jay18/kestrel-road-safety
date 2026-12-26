@@ -4,14 +4,14 @@
 
 ## Recommended Real-World Datasets for Training & Field Evaluation
 
-| Dataset | Modality | Intended Role in EchoNet-X v2 | Access / Licensing Note |
+| Dataset | Modality | Intended Role in Kestrel | Access / Licensing Note |
 |---|---|---|---|
 | **DoTA** (*Detection of Traffic Anomaly*) | Dashcam / Road Video | Benchmark crash onset, deceleration & stopped-wreckage dwell recall | Academic research license — download independently from official authors |
 | **IDD** (*India Driving Dataset*, IIIT Hyderabad) | Indian Road Video/Images | Domain adaptation for Indian traffic mix (2-wheelers, autos, cattle, trucks, night glare, unpaved shoulders) | Research license — credit IIIT Hyderabad |
 | **MIVIA-AED-ROAD** (MIVIA Audio Events Dataset — Road) | Road Audio (tire skids, crashes, background traffic) | Fine-tune a neural audio checkpoint replacing built-in `DSP_HEURISTIC` | Research license — request from MIVIA Lab |
 | **AudioSet** (Google) | Weakly-labeled Audio | Pre-training / hard-negative mining (air horns, jake brakes, thunder, fireworks, rain, glass) | CC BY 4.0 annotations; YouTube audio clips subject to source terms |
 
-## Plugging Real Datasets into EchoNet-X v2
+## Plugging Real Datasets into Kestrel
 1. **Replay Adapter (`echonet_x/inputs.py`):**
    ```bash
    python -m echonet_x.cli replay --video /path/to/clip.mp4 --audio /path/to/clip_16k.wav

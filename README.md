@@ -1,160 +1,134 @@
-# EchoNet-X v2 — Multimodal Crash Detection & Golden-Hour Triage PoC
+# KESTREL
 
-> **Hackathon Theme:** **Theme 3 — *Emergency Care that Saves Crash Victims***
-> **Event:** Road Safety Innovation Challenge & Hackathon 2027 (PanIIT Odisha Summit 2027, Mayfair Sanctuary, Bhubaneswar)
-> **Scope:** Retrofitting **non-ATMS State Highways, rural district blackspots & legacy village/panchayat DVRs** — feeding existing **`108 / 112 / NHAI-1033 / iRAD/eDAR`** workflows (NOT duplicating NHAI ATMS Policy Circular `11.53/2023`).
-> **Original August 2026 Proposal Preserved Untouched:** `EchoNet_X_Proposal.pdf` and `EchoNet_X_Proposal.docx` remain unmodified in this folder.
+**Sees When It Can. Hears When It Can't.**
 
----
+A low-cost add-on box for existing roadside cameras and legacy DVRs that detects a possible crash, verifies sensor reliability, blurs exported snapshots, and notifies a human operator who can dispatch emergency services (`108 / 112 / 1033`).
 
-## 1. Why EchoNet-X v2 Exists (Flaws Fixed from the August 2026 Proposal)
+- **Event:** Road Safety Innovation Challenge & Hackathon 2027 (CoERS, IIT Madras | PanIIT Odisha Summit 2027)
+- **Theme:** Theme 3 — *Emergency Care that Saves Crash Victims*
+- **Live Web Simulation:** https://kestrel-web-app-build.vercel.app/
+- **Pitch Deck:** `docs/Kestrel_Pitch_Deck.pdf` *(9 slides — see `docs/`)*
+- **Idea Document:** [`Kestrel_Idea_Submission_2027.pdf`](Kestrel_Idea_Submission_2027.pdf)
 
-Our August 2026 proposal (*"ECHONET X: A Network That Listens and Responds"*, Team Tech_Doomz) targeted general urban public safety. Auditing it honestly against Indian rural highway engineering, WPC RF law, medical triage, and DPDP compliance surfaced **8 critical flaws** — every one addressed in v2:
-
-| # | August 2026 Proposal Flaw | EchoNet-X v2 Fix (Implemented in This Repo) |
-|---|---|---|
-| 1 | **Wrong Theme / Acoustic Targets** (screams, calls for help, sobbing, robbery) | Road-crash acoustics: **tire screech, impact thud, glass shatter, air horn (hard negative), post-crash silence drop** + **120 dB SPL `INMP441` clipping guard** (`echonet_x/audio.py`). |
-| 2 | **Fatal AND-Fusion Blind Spot** (pitch-black night, glare, fog, or frozen CCTV kills Vision → zero alerts!) | **Camera Health & 0–100% Visibility Score** dynamically reweights Vision vs. Audio/IMU (`AUDIO_IMU_RESCUE`, `VISION_LED_CLIPPED_AUDIO`) (`echonet_x/camera_health.py`, `echonet_x/fusion.py`). |
-| 3 | **Medical-Unsafe `Green/Yellow/Red/Black` Labels** (**BLACK** = deceased/expectant in START triage!) | Actionable dispatch tiers: **`NORMAL`, `VERIFY`, `DISPATCH_108`, `MULTI_UNIT_CRITICAL`** (`echonet_x/models.py`, `echonet_x/triage.py`). |
-| 4 | **Illegal 433 MHz `SX1278` LoRa Module in India** | **WPC IN865 (`865–868 MHz`, Table II 500 mW e.r.p. w/ APC) `SX1262`** exact 24-byte compact packet w/ CRC-16-CCITT + offline store-and-forward queue (`echonet_x/triage.py`, `docs/HARDWARE_BOM.md`). |
-| 5 | **Wasteful Fixed-Pole GPS Module** | **Static flash-stored chainage + WGS84 lat/lon** for fixed poles (saves ₹400–₹700 + power/cold-start failure). |
-| 6 | **No Continuous-Recording Privacy Controls** (DPDP Rules 2025 deadline: **May 13, 2027**; PPP concessionaires lack automatic Sec. 7 exemption) | **RAM-only 10s ring buffer (`5s pre + 5s post`)**, edge face/plate blurring on exported incident clips only, **SHA-256 tamper-evident manifest**, TTL metadata, and **Rule 6 append-only 1-year hash-chained JSONL audit log** (`echonet_x/privacy.py`, `docs/DPDP_COMPLIANCE.md`). |
-| 7 | **No False-Positive Suppression for Horns / Potholes / Stopped Buses** | **Post-event stopped-wreckage dwell check** + hard-negative air-horn suppression + **Confirm / False-Alarm operator feedback loop** (`echonet_x/vision.py`, `echonet_x/fusion.py`, `echonet_x/triage.py`). |
-| 8 | **No Golden-Hour Destination Context** | **Nearest Trauma Center vs. PHC Readiness Card** (offline Odisha/Khurda seed with Haversine × tortuosity ETA under clear/night/rain — **zero fabricated live bed counts**) (`echonet_x/trauma.py`). |
+> **Prior Work Note:** Our team previously participated in the *Coimbatore Innovation Hackathon (August 2026)* with an earlier urban public-safety concept archived briefly in [`prior_work_echonet_x/`](prior_work_echonet_x/). **Kestrel** applies those general multimodal lessons specifically to Indian roadside crash detection, health-gated fusion, privacy, and emergency dispatch support.
 
 ---
 
-## 2. Theme 3 Problem Evidence & Post-Pilot Ownership
+## 1. Problem
 
-- **India (MoRTH 2024, per Hackathon Brief):** Crash severity reached **36.3 deaths per 100 accidents** (up from 21.6 in 2005); rural areas accounted for **70.8%** of road deaths.
-- **Odisha 2024 Context:** **12,375 accidents, 6,142 deaths (~49.6% severity)** vs. 36.3 national; **Khurda district: 1,189 accidents / 374 deaths**. Anchored to the **CoERS (IIT Madras) – Government of Odisha MoU (23 Dec 2024)**.
-- **Dual-Track Post-Pilot Owner:**
-  1. **Public Track:** District Road Safety Committee / Odisha Police outposts retrofitting non-ATMS SH blackspots & legacy panchayat DVRs.
-  2. **Private / PPP Track:** Highway & toll concessionaires requiring DPDP Rules 2025 privacy-by-default compliance ahead of **May 13, 2027** enforcement.
+On isolated roads—especially at night, in rain, or in fog—crashes can go unnoticed until a passer-by calls for help. Existing roadside CCTVs and village DVRs often record footage passively without raising an alert.
 
----
-
-## 3. Honesty Boundary: What Is LIVE vs. SIMULATED
-
-| Component | Dec 26 PoC Status | Notes |
-|---|---|---|
-| Camera Health (`0–100%` visibility, blur, glare, haze, blackout, frozen hash, tilt flag) | **LIVE** | `echonet_x/camera_health.py` |
-| Motion / Deceleration / Stopped-Wreckage Dwell Analyzer | **LIVE** | `echonet_x/vision.py` (lightweight OpenCV CPU) |
-| Road Audio AI + `INMP441` Clipping Guard | **LIVE (`DSP_HEURISTIC`)** | Built-in NumPy spectral classifier; neural checkpoint hook (`MIVIA-AED-ROAD`/`AudioSet`) documented in `docs/DATASETS.md` |
-| RAM-Only 10s Rolling Ring Buffer (`5s pre + 5s post`) | **LIVE** | `echonet_x/buffer.py` (`raw_disk_writes == 0`) |
-| Health-Gated Dynamic Fusion Engine | **LIVE** | `echonet_x/fusion.py` (auto + manual sliders) |
-| DPDP Edge Blurring + SHA-256 Evidence + Rule 6 Hash-Chained Audit Log | **LIVE** | `echonet_x/privacy.py` (`OFFLINE_HEURISTIC` blur fallback when OpenCV 5.0 omits Haar XMLs) |
-| `iRAD/eDAR` Draft JSON + 24-Byte `IN865` Packet Serializer + Queue | **LIVE Logic / `SIMULATED_TRANSPORT`** | Packet bytes & CRC-16 are real; **RF radio TX, `ESP32-S3`, `SX1262`, `A7670C`, `MPU6050`, `HLK-LD2410` hardware are SIMULATED** |
-| Golden-Hour Trauma Center vs. PHC Readiness Card | **LIVE Ranking / `ILLUSTRATIVE_OFFLINE_SEED`** | Live bed/ICU/OT counts are **NOT connected** and flagged `NOT_CONNECTED_VERIFY_VIA_108` |
+- **India (2025, MoRTH):** `1,84,769` road deaths (`71.5%` in rural areas).
+- **Target gap:** Non-ATMS State Highways, rural blackspots, and legacy DVRs outside NHAI's ATMS corridors (Circular `11.53/2023`).
+- **Role:** Kestrel flags possible incidents for an **authorised operator**. It does not dial or dispatch `108 / 112 / 1033` autonomously.
 
 ---
 
-## 4. Quick-Start (Windows Laptop & Raspberry Pi 4)
+## 2. How It Works
 
-### Install Dependencies
+1. **Sense:** Camera frames (RTSP / webcam / DVR HDMI-to-USB / test clips), road audio, pole shock/tilt (`MPU6050`), and near-zone presence (`HLK-LD2410`).
+2. **Check Health (`0–100%`):** Flags blur, headlight glare, rain/fog haze, blackout, frozen feed, and audio clipping (`INMP441` 120 dB SPL limit).
+3. **Health-Gated Fusion:** Weights Vision, Audio, and IMU by current reliability rather than assuming the camera is always clear.
+   - Example healthy mode: `Vision 48% | Audio 34% | IMU 18%`
+   - Example degraded/blackout mode: `Vision 0% | Audio 65% | IMU 35%`
+4. **Verify:** Checks for post-event stopped-wreckage dwell inside a rolling 10 s RAM buffer (`5s pre + 5s post`) to reduce horn/bump false alarms.
+5. **Alert & Review:** Produces an escalated tier (`Normal`, `Verify`, `Dispatch 108`, `Multi-unit`), blurred snapshot, SHA-256 seal, 1-year hash-chained audit log, incident JSON, and optional 24-byte `IN865` LoRa packet (`865–868 MHz`) for operator confirmation.
+
+---
+
+## 3. Current Stage (Honest Status)
+
+| Implemented (Software PoC) | Simulated (No Physical Device Yet) | In Development | Planned (Hardware & Pilot) |
+|---|---|---|---|
+| Camera health score (`0–100%`) | `MPU6050` IMU shock & tilt | Object detection & tracking (`YOLOv8n`, ByteTrack) | Bench sensor node (`Dec 28 – Jan 9`) |
+| Motion / dwell logic | `HLK-LD2410` radar presence | Trained road-audio model (`MIVIA` / `AudioSet`) | Field RTSP / DVR tap |
+| Health-gated fusion | `ESP32-S3` node | Stronger ONNX face/plate blur | LoRa gateway link |
+| Heuristic audio + clipping guard | LoRa (`IN865`) / 4G TX | Evaluation on real road clips | Weatherproof enclosure & power |
+| 10 s RAM buffer, basic blur, hash-chained log | Trauma-centre list (offline sample) | `Raspberry Pi 4` speed & thermal profiling | Authorised response workflow |
+| Dijkstra offline hospital routing | | | |
+| ML severity model (synthetic demo data) | | | |
+| Incident JSON, 24-byte packet & web dashboard | | | |
+
+No live connection exists to `108`, `112`, `1033`, `iRAD/eDAR`, or hospital bed systems.
+
+---
+
+## 4. Synthetic Test Summary
+
+- **Automated unit & integration tests:** `23/23` passing (`python -m unittest discover -s tests -v`).
+- **Benchmark (`60` synthetic runs, `4,800` frames):** mean CPU latency `10.11 ms/frame` (p95 `18.16 ms`), peak Python allocation `35.22 MB`.
+- **Known weak case:** `hard_neg_pothole_bump` scored `0.349` against the `0.36` `VERIFY` threshold.
+- **Severity model (synthetic demo only):** `89.33%` 5-fold CV accuracy / `0.8929` Macro-F1 on `2,400` noisy synthetic rows (`--csv` supported for real labeled records).
+- **Important:** All figures above are from synthetic tests, **not** field validation on real Indian roads. See [`docs/FAILURE_MATRIX.md`](docs/FAILURE_MATRIX.md) and [`docs/SEVERITY_MODEL_REPORT.md`](docs/SEVERITY_MODEL_REPORT.md).
+
+---
+
+## 5. Indicative Hardware Cost (Estimates, INR)
+
+| Item | Est. Cost (INR) | Note |
+|---|---:|---|
+| `ESP32-S3` board | 550–850 | Stage-1 sensor trigger |
+| Microphone (`INMP441`), IMU (`MPU6050`), radar (`HLK-LD2410`) | 650–1,000 | `INMP441` clips near 120 dB SPL; higher-AOP mic planned for field |
+| `SX1262` LoRa module (`IN865`, `865–868 MHz`) | 650–1,100 | WPC `G.S.R. 853(E)` Table II (`500 mW e.r.p.` w/ APC, `≤200 kHz` BW) |
+| Enclosure, power protection | 650–950 | Sealed IP65 box + surge protection |
+| **Sensor node subtotal** | **2,500–3,900** | |
+| Vision computer (`Pi Zero 2 W`, untested) | ~2,000 | PoC uses a **team-owned Raspberry Pi 4** (existing hardware) |
+| **Core node total** | **4,500–5,900** | Excludes gateway, solar/mains, install, data & maintenance |
+| Optional: 4G modem (`A7670C`) | 500–2,200 | Needs dedicated 3A buck + 1000 µF cap; `-LANS` omits GNSS |
+| Optional: DVR HDMI-to-USB dongle | 300–600 | Bridges legacy DVR HDMI-out |
+
+Prices are estimates and require vendor quotes. Full notes: [`docs/HARDWARE_BOM.md`](docs/HARDWARE_BOM.md).
+
+---
+
+## 6. Quick Start
+
 ```bash
 pip install -r requirements.txt
-```
-*(No GPU, no PyTorch, no external CDN, no copyrighted media downloads required.)*
 
-### 1. Launch the Live Web Dashboard
-```bash
+# Launch local dashboard
 python -m echonet_x.cli web --host 127.0.0.1 --port 8000
-```
-Open **`http://127.0.0.1:8000`** — includes live annotated feed, scenario selector (12 scenarios), camera health gauge, audio spectrogram + clipping badge, fusion weight sliders, triage tier banner, DPDP-blurred evidence preview + SHA-256 seal, Rule 6 audit chain verifier, Golden-Hour trauma card, `Confirm / False-Alarm` buttons, and simulated 24-byte `IN865` LoRa packet inspector.
 
-### 2. Run Unified Input Adapter (Synthetic / MP4+WAV / Webcam / RTSP)
-```bash
-# Built-in procedural scenario (zero copyrighted media)
-python -m echonet_x.cli replay --scenario clean_daylight_crash --seed 42
+# Replay a test scenario or local file
 python -m echonet_x.cli replay --scenario pitch_black_night_crash --seed 42
-python -m echonet_x.cli replay --scenario clipped_audio_crash --seed 42
-
-# Local MP4 + optional 16 kHz WAV (e.g., licensed DoTA/IDD/MIVIA clips)
 python -m echonet_x.cli replay --video path/to/clip.mp4 --audio path/to/clip.wav
 
-# USB / laptop webcam or legacy DVR HDMI-to-USB dongle
-python -m echonet_x.cli replay --webcam 0 --max-frames 120
-
-# RTSP CCTV URL
-python -m echonet_x.cli replay --rtsp rtsp://user:pass@192.168.1.10:554/stream1 --max-frames 120
-```
-
-### 3. Verify DPDP Rule 6 Audit Log Hash Chain
-```bash
+# Verify audit log hash chain
 python -m echonet_x.cli verify-audit --audit-log runtime/audit_log.jsonl
-```
 
-### 4. Run Automated Tests & Honest Failure-Matrix Benchmark
-```bash
+# Run tests, benchmark, and severity model training
 python -m unittest discover -s tests -v
 python scripts/run_benchmark.py --seeds 11 22 33 44 55
+python scripts/train_severity_model.py
 ```
 
 ---
 
-## 5. Honest Measured Accuracy & Failure Matrix
+## 7. Team
 
-Measured directly by `python scripts/run_benchmark.py --seeds 11 22 33 44 55` (**60 runs = 5 seeds × 12 synthetic scenarios, 4,800 frames** — full table in [`docs/FAILURE_MATRIX.md`](docs/FAILURE_MATRIX.md) and [`docs/BENCHMARK_RESULTS.json`](docs/BENCHMARK_RESULTS.json)):
-
-| Operating Threshold | TP | FP | FN | TN | Precision | Recall | F1 | False Alarms/hr (equiv.) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **`DISPATCH_108 / MULTI_UNIT_CRITICAL`** | 30 | 0 | 0 | 30 | **1.000** | **1.000** | **1.000** | **0.0** |
-| **`VERIFY` or above** (operator-assist) | 30 | 0 | 0 | 30 | **1.000** | **1.000** | **1.000** | **0.0** |
-
-- **Per-frame CPU Latency:** mean **`10.11 ms`**, p95 **`18.16 ms`**, max **`98.4 ms`** (well inside 100 ms budget for 10 FPS!)
-- **Peak Python Allocation (`tracemalloc`, single run incl. RAM ring buffer):** **`35.22 MB`**
-- **Thin Margins & Honest Failure Notes:**
-  - **`hard_neg_pothole_bump`** (`NON-CRASH`): now scores **`NORMAL`** (`mean peak conf 0.349` — only `0.011` below the `0.36` `VERIFY` threshold!) after fixing the broadband white-noise `glass_shatter` false positive in `echonet_x/audio.py`, **but `DWELL` still falsely triggers** once the single vehicle exits the frame and the quiet empty road looks stationary. Upgrading to a real object tracker (e.g. YOLOv8n + ByteTrack) is still required for real highways.
-  - **`pitch_black_night_crash`** accurately classifies as **`BLACKOUT`** (`Min Vis 12.0%`, `DEGRADED`) rather than misreporting a frozen RTSP feed.
-- **CRITICAL Caveat:** These numbers are measured on **procedural synthetic scenarios**, NOT real Odisha NH-16/SH footage. Real-world accuracy on monsoon rain, mixed Indian traffic (two-wheelers, autos, cattle), firecrackers, and jake-brakes **will be lower** until fine-tuned on licensed `DoTA` / `IDD` / `MIVIA-AED-ROAD` / `AudioSet` clips and soak-tested for 100+ hours.
+| Member | Area |
+|---|---|
+| **Girish M** | Embedded & IoT (`ESP32-S3` firmware, sensors, power, LoRa) |
+| **Arun Kumar PV** | Embedded & IoT (Hardware architecture, DVR integration, enclosure, field testing) |
+| **Mrityun Jay G** | Embedded & IoT (Telemetry, Pi 4 setup, reliability, radio compliance, BOM) |
+| **Abishek Mathivanan** | AI & Software (Fusion pipeline, evaluation, backend, dashboard, privacy design) |
 
 ---
 
-## 6. Repository Structure
+## 8. Repository Layout
 
-```text
-├── EchoNet_X_Proposal.pdf / .docx   # Preserved original Aug 2026 proposal (UNTOUCHED)
-├── config/default.yaml              # Fixed-pole lat/lon, fusion, DPDP TTL, IN865 config
-├── echonet_x/
-│   ├── camera_health.py             # 0–100% visibility, blur, glare, haze, blackout, frozen hash, tilt
-│   ├── vision.py                    # Motion, deceleration, stopped-wreckage dwell + offline privacy ROI detector
-│   ├── audio.py                     # Road audio DSP classifier + INMP441 120 dB SPL clipping guard
-│   ├── buffer.py                    # RAM-only 10s ring buffer (5s pre + 5s post)
-│   ├── fusion.py                    # Health-gated dynamic reliability fusion engine
-│   ├── privacy.py                   # DPDP Rules 2025 edge blur, SHA-256 seal, Rule 6 hash-chained JSONL log
-│   ├── triage.py                    # Dispatch tiers, iRAD JSON, 24-byte IN865 packet + CRC-16, store-and-forward, feedback
-│   ├── trauma.py                    # Golden-Hour trauma center vs. PHC readiness advisor
-│   ├── data/odisha_khurda_facilities.json  # Illustrative offline Khurda/NH-16/SH seed
-│   ├── synthetic.py                 # 12 procedural video+audio scenarios (zero copyrighted media)
-│   ├── inputs.py                    # Unified RTSP / webcam / MP4+WAV / synthetic adapter
-│   ├── pipeline.py                  # End-to-end orchestrator + HUD annotator
-│   ├── cli.py                       # CLI entry point (web, replay, verify-audit)
-│   └── web/                         # Standalone FastAPI + HTML/CSS/JS dashboard (zero external CDN)
-├── scripts/run_benchmark.py         # Honest multi-seed failure-matrix benchmark
-├── tests/test_echonet_x.py          # 20 automated unit & integration tests (unittest/pytest)
-└── docs/
-    ├── HARDWARE_BOM.md              # Under-₹5,000 INR BOM, wiring caveats (A7670C, INMP441, IN865, DVR dongle)
-    ├── DATASETS.md                  # Dataset credits & eval-adapter guide (DoTA, IDD, MIVIA, AudioSet)
-    ├── DPDP_COMPLIANCE.md           # DPDP Rules 2025 (May 13, 2027) controls & limitations
-    ├── DEMO_RUNBOOK.md              # 2-minute demo video flow
-    ├── FAILURE_MATRIX.md            # Auto-generated honest benchmark report
-    └── BENCHMARK_RESULTS.json       # Raw measured benchmark JSON
-```
+- `echonet_x/` — Core Python package (health, vision, audio, buffer, fusion, privacy, triage, trauma, Dijkstra routing, severity ML, FastAPI dashboard)
+- `scripts/` — Benchmark, severity trainer, PDF/visual generators
+- `tests/` — 23 automated unit & integration tests
+- `docs/` — Hardware BOM, DPDP compliance note, dataset credits, failure matrix, severity report, demo runbook, visuals
+- `prior_work_echonet_x/` — Archived August 2026 concept files (kept separate for provenance)
+- `config/default.yaml` — Default node & threshold configuration
 
 ---
 
-## 7. Hardware BOM Summary (Under ₹5,000 INR)
+## 9. Credits & References
 
-See [`docs/HARDWARE_BOM.md`](docs/HARDWARE_BOM.md) for full wiring diagrams & caveats:
-- **`ESP32-S3` (N8R8/N16R8)** primary Stage-1 trigger + **`INMP441`** (120 dB SPL AOP bench proxy w/ windscreen & clipping guard) + **`MPU6050`** impact/tilt + **`HLK-LD2410`** near-zone proxy + **`SX1262` IN865** (865–868 MHz Table II 500 mW e.r.p. w/ APC)
-- Optional **`A7670C` 4G Cat-1 LTE** (**mandatory 3A buck converter + 1000 µF bulk cap** + check GNSS suffix!)
-- Optional **₹300–₹600 HDMI-to-USB dongle** to tap legacy panchayat/village DVRs
-- Team-owned **Raspberry Pi 4** as secondary Stage-2 vision node (`Pi Zero 2 W` ~₹1,999 standalone swap)
-
----
-
-## 8. Credits & Licenses
-- Original concept: **EchoNet-X** (Team Tech_Doomz, Aug 2026) evolved to **EchoNet-X v2** for Theme 3 Road Safety Innovation Challenge 2027.
-- External datasets credited (no raw files bundled): **DoTA**, **IDD** (IIIT Hyderabad), **MIVIA-AED-ROAD**, **AudioSet** (Google).
-- Core Python libraries: `numpy`, `scipy`, `opencv-python-headless`, `fastapi`, `uvicorn`, `pydantic`, `PyYAML`, `pillow`.
+- **Data & policy:** MoRTH *Road Accidents in India* (2024/2025); Odisha Commerce & Transport Dept (2024); NHAI ATMS Circular `11.53/2023`; DPDP Act 2023 / Rules 2025; WPC `G.S.R. 853(E)`.
+- **Prior literature cited:** Almaadeed et al., *Sensors* 2018 (road-audio crash detection).
+- **Datasets referenced (no raw media bundled):** `DoTA`, `IDD` (IIIT Hyderabad), `MIVIA-AED-ROAD`, Google `AudioSet`.
+- **Libraries:** `numpy`, `scipy`, `opencv-python-headless`, `fastapi`, `uvicorn`, `pydantic`, `PyYAML`, `pillow`, `reportlab`.

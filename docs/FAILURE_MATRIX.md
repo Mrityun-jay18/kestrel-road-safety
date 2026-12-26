@@ -1,8 +1,8 @@
-# EchoNet-X v2 — Honest Failure-Matrix Benchmark
+# Kestrel — Honest Failure-Matrix Benchmark
 
 > **Generated:** `2026-12-23T15:39:04Z` | **Total Runs:** `60` (5 seeds × 12 scenarios) | **Frames:** `4800`
 
-> **Honesty Notice:** Measured strictly on EchoNet-X v2 procedural synthetic scenarios (NOT real-world DoTA/IDD/MIVIA footage). Real-world night, monsoon, and mixed Indian traffic accuracy WILL be lower and must be re-evaluated with licensed local field clips before deployment.
+> **Honesty Notice:** Measured strictly on Kestrel procedural synthetic scenarios (NOT real-world DoTA/IDD/MIVIA footage). Real-world night, monsoon, and mixed Indian traffic accuracy WILL be lower and must be re-evaluated with licensed local field clips before deployment.
 
 ## Aggregate Measured Metrics
 
