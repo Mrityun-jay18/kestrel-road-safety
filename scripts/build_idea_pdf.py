@@ -696,8 +696,8 @@ def build_pdf() -> Path:
 
     story.append(
         figure_block(
-            "02_hardware_node_under_5k.jpg",
-            "Figure 2: Kestrel split retrofit architecture — Legacy CCTV/DVR via HDMI-to-USB dongle into Stage-2 vision node (RPi 4 owned / Pi Zero 2 W swap), paired with ESP32-S3 Stage-1 trigger, sensors, IN865 LoRa, and optional 4G LTE.",
+            "07_kestrel_cad_dimensions.png",
+            "Figure 2: Kestrel IP65 enclosure & mechanical layout (200 × 150 × 85 mm polycarbonate box, Ø60–110 mm pole clamp, downward monsoon-safe mic port & PG9 cable glands).",
             st,
             max_h=78 * mm,
         )
@@ -1076,10 +1076,10 @@ def build_pdf() -> Path:
 
     story.append(
         figure_block(
-            "06_round1_shortlist_odds.jpg",
-            "Figure 6: Honest internal Round 1 readiness self-audit (Dec 28 shortlist) — showing how pairing this Idea PDF, 10-slide Pitch Deck, live RPi 4 demo video, and 5–10 real road-clip tests moves readiness from ~30% (repo only) to ~60% (55–65%).",
+            "09_dijkstra_random_map.png",
+            "Figure 6: Simulated offline Dijkstra shortest-path hospital routing (16 × 16 km random graph, rain/fog speed factor, flooded/blocked roads avoided — live traffic & bed counts not connected).",
             st,
-            max_h=70 * mm,
+            max_h=72 * mm,
         )
     )
 

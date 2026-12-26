@@ -7,7 +7,7 @@ A low-cost add-on box for existing roadside cameras and legacy DVRs that detects
 - **Event:** Road Safety Innovation Challenge & Hackathon 2027 (CoERS, IIT Madras | PanIIT Odisha Summit 2027)
 - **Theme:** Theme 3 — *Emergency Care that Saves Crash Victims*
 - **Live Web Simulation:** https://kestrel-web-app-build.vercel.app/
-- **Pitch Deck:** `docs/Kestrel_Pitch_Deck.pdf` *(9 slides — see `docs/`)*
+- **Pitch Deck:** [`docs/Kestrel_Pitch_Deck.pdf`](docs/Kestrel_Pitch_Deck.pdf) *(9 slides)*
 - **Idea Document:** [`Kestrel_Idea_Submission_2027.pdf`](Kestrel_Idea_Submission_2027.pdf)
 
 > **Prior Work Note:** Our team previously participated in the *Coimbatore Innovation Hackathon (August 2026)* with an earlier urban public-safety concept archived briefly in [`prior_work_echonet_x/`](prior_work_echonet_x/). **Kestrel** applies those general multimodal lessons specifically to Indian roadside crash detection, health-gated fusion, privacy, and emergency dispatch support.
