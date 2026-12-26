@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EchoNet-X v2 — Emergency Care Dispatch Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <div>
+        <h1>EchoNet-X <span class="ver">v2</span></h1>
+        <p class="subtitle">Theme 3: Emergency Care that Saves Crash Victims &bull; Odisha Non-ATMS SH/Rural Blackspot PoC</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="pill pill-warn" id="transportPill">SIMULATED_TRANSPORT (IN865 SX1262)</span>
+      <span class="pill pill-ok" id="dpdpPill">RAM-Only: 0 Raw Disk Writes</span>
+      <span class="pill" id="latencyPill">0.0 ms/frame</span>
+    </div>
+  </header>
+
+  <section class="control-bar">
+    <div class="ctrl-group">
+      <label for="scenarioSelect">Scenario:</label>
+      <select id="scenarioSelect"></select>
+      <button id="loadBtn" class="btn">Load</button>
+    </div>
+    <div class="ctrl-group">
+      <button id="playBtn" class="btn btn-primary">&#9654; Play</button>
+      <button id="pauseBtn" class="btn" disabled>&#10074;&#10074; Pause</button>
+      <button id="stepBtn" class="btn">Step +1</button>
+      <button id="step5Btn" class="btn">Step +5</button>
+    </div>
+    <div class="ctrl-group status-inline">
+      <span id="frameClock">t = 0.0s</span>
+      <span id="ringStatus">Ring: 0 frames (0.0s)</span>
+    </div>
+  </section>
+
+  <!-- Alert Tier Banner -->
+  <section id="tierBanner" class="tier-banner tier-NORMAL">
+    <div>
+      <span class="tier-label" id="tierText">NORMAL</span>
+      <span class="tier-sub" id="tierDesc">No corroborated crash signature. Monitoring continuously in RAM.</span>
+    </div>
+    <div class="tier-metrics">
+      <div><small>CONFIDENCE</small><strong id="confVal">0.00</strong></div>
+      <div><small>FUSION MODE</small><strong id="fusionModeVal">MULTIMODAL_BALANCED</strong></div>
+      <div><small>DWELL</small><strong id="dwellVal">0.0s</strong></div>
+    </div>
+  </section>
+
+  <main class="grid">
+    <!-- Left Column: Annotated Video Feed + Evidence Clip -->
+    <section class="card span-2">
+      <div class="card-head">
+        <h2>Live / Replayed Annotated Feed</h2>
+        <span class="small-tag" id="sourceTag">SYNTHETIC</span>
+      </div>
+      <div class="feed-wrap">
+        <img id="liveFeed" alt="Annotated EchoNet-X Feed" />
+      </div>
+      <div class="flags-row" id="flagsRow"></div>
+    </section>
+
+    <!-- Camera Health Gauge -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Camera Health &amp; Visibility</h2>
+        <span class="small-tag" id="camStatusTag">HEALTHY</span>
+      </div>
+      <div class="gauge-wrap">
+        <svg viewBox="0 0 180 105" class="gauge-svg">
+          <path d="M 15 95 A 75 75 0 0 1 165 95" fill="none" stroke="#263140" stroke-width="14" stroke-linecap="round"/>
+          <path id="visArc" d="M 15 95 A 75 75 0 0 1 165 95" fill="none" stroke="#18c29c" stroke-width="14" stroke-linecap="round"
+                stroke-dasharray="235.6" stroke-dashoffset="0"/>
+          <text x="90" y="78" text-anchor="middle" class="gauge-val" id="visVal">100%</text>
+          <text x="90" y="96" text-anchor="middle" class="gauge-sub">VISIBILITY SCORE</text>
+        </svg>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><span>Blur (Sharpness)</span><div class="bar-track"><div id="barBlur" class="bar-fill"></div></div><b id="numBlur">0</b></div>
+        <div class="bar-row"><span>Luminance</span><div class="bar-track"><div id="barLuma" class="bar-fill"></div></div><b id="numLuma">0</b></div>
+        <div class="bar-row"><span>Haze / Contrast</span><div class="bar-track"><div id="barHaze" class="bar-fill"></div></div><b id="numHaze">0</b></div>
+        <div class="bar-row"><span>Anti-Glare</span><div class="bar-track"><div id="barGlare" class="bar-fill"></div></div><b id="numGlare">0</b></div>
+      </div>
+      <div class="mini-kv">
+        <span>Frozen Streak: <b id="frozenVal">1</b></span>
+        <span>Pole Tilt: <b id="tiltVal">0.0&deg;</b></span>
+      </div>
+    </section>
+
+    <!-- Audio Spectrogram & Clipping Guard -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Road Audio AI + Clipping Guard</h2>
+        <span class="small-tag" id="clipBadge">OK (&lt;120 dB AOP)</span>
+      </div>
+      <canvas id="specCanvas" width="360" height="100"></canvas>
+      <div class="mini-kv">
+        <span>Dominant: <b id="audioDom">silence</b></span>
+        <span>RMS: <b id="audioRms">-60 dB</b></span>
+        <span>Peak: <b id="audioPeak">0.00</b></span>
+      </div>
+      <div class="bars" id="audioBars">
+        <div class="bar-row"><span>Tire Screech</span><div class="bar-track"><div id="apScreech" class="bar-fill fill-amber"></div></div><b id="anScreech">0.00</b></div>
+        <div class="bar-row"><span>Impact Thud</span><div class="bar-track"><div id="apImpact" class="bar-fill fill-red"></div></div><b id="anImpact">0.00</b></div>
+        <div class="bar-row"><span>Glass Shatter</span><div class="bar-track"><div id="apGlass" class="bar-fill fill-red"></div></div><b id="anGlass">0.00</b></div>
+        <div class="bar-row"><span>Air Horn (Neg)</span><div class="bar-track"><div id="apHorn" class="bar-fill fill-blue"></div></div><b id="anHorn">0.00</b></div>
+        <div class="bar-row"><span>Silence Drop</span><div class="bar-track"><div id="apSilence" class="bar-fill fill-teal"></div></div><b id="anSilence">0.00</b></div>
+        <div class="bar-row"><span>Rain Noise</span><div class="bar-track"><div id="apRain" class="bar-fill fill-slate"></div></div><b id="anRain">0.00</b></div>
+      </div>
+      <p class="hint">Backend: <code id="audioBackend">DSP_HEURISTIC</code> (checkpoint hook ready for MIVIA/AudioSet)</p>
+    </section>
+
+    <!-- Health-Gated Fusion Engine & Sliders -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Health-Gated Fusion Weights</h2>
+        <select id="fusionModeSelect" class="mini-select">
+          <option value="auto_health_gated">Auto Health-Gated</option>
+          <option value="manual">Manual Override</option>
+        </select>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><span>Vision Score</span><div class="bar-track"><div id="csVis" class="bar-fill"></div></div><b id="cnVis">0.00</b></div>
+        <div class="bar-row"><span>Audio Score</span><div class="bar-track"><div id="csAud" class="bar-fill fill-amber"></div></div><b id="cnAud">0.00</b></div>
+        <div class="bar-row"><span>IMU Score</span><div class="bar-track"><div id="csImu" class="bar-fill fill-red"></div></div><b id="cnImu">0.00</b></div>
+      </div>
+      <div class="sliders">
+        <label>Vision Weight: <b id="wvOut">0.48</b>
+          <input type="range" id="wvSlider" min="0" max="1" step="0.02" value="0.48" />
+        </label>
+        <label>Audio Weight: <b id="waOut">0.34</b>
+          <input type="range" id="waSlider" min="0" max="1" step="0.02" value="0.34" />
+        </label>
+        <label>IMU Weight: <b id="wiOut">0.18</b>
+          <input type="range" id="wiSlider" min="0" max="1" step="0.02" value="0.18" />
+        </label>
+      </div>
+      <button id="applyFusionBtn" class="btn btn-sm">Apply Fusion Setting</button>
+      <p class="hint" id="suppressNote">Suppression: none</p>
+    </section>
+
+    <!-- Operator Feedback & Golden-Hour Trauma Card -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Golden-Hour Trauma Readiness</h2>
+        <span class="small-tag tag-warn">OFFLINE SEED</span>
+      </div>
+      <div id="traumaPrimary" class="trauma-primary">Waiting for telemetry...</div>
+      <table class="tbl" id="traumaTable">
+        <thead><tr><th>Facility</th><th>Tier</th><th>ETA</th><th>60m Window</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="hint" id="traumaDisclaimer">Live bed/ICU counts NOT connected — verify via 108/112.</p>
+    </section>
+
+    <!-- Operator Confirm / False Alarm Loop -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Operator Triage Feedback</h2>
+        <span class="small-tag" id="activeEventTag">NO EVENT</span>
+      </div>
+      <p class="hint">Confirming or rejecting an alert writes a labeled hard-negative record and appends a SHA-256 entry to the DPDP Rule 6 audit log.</p>
+      <label class="field-lbl" for="fbReason">Reason / Condition Note</label>
+      <input type="text" id="fbReason" class="text-in" placeholder="e.g., truck air horn, pothole thud, confirmed collision" />
+      <div class="btn-row">
+        <button id="confirmBtn" class="btn btn-ok">&#10003; Confirm Crash</button>
+        <button id="falseAlarmBtn" class="btn btn-danger">&#10007; False Alarm</button>
+      </div>
+      <div id="fbStatus" class="hint"></div>
+    </section>
+
+    <!-- DPDP Blurred Evidence Clip Preview -->
+    <section class="card span-2">
+      <div class="card-head">
+        <h2>DPDP Rules 2025 — Blurred Evidence Snapshot</h2>
+        <span class="small-tag" id="blurMethodTag">OFFLINE_HEURISTIC</span>
+      </div>
+      <div class="evidence-grid">
+        <div class="ev-img-box">
+          <img id="evidenceImg" alt="DPDP Blurred Incident Evidence (exports after post-event window)" />
+          <div id="evPlaceholder" class="ev-placeholder">No incident clip exported yet. Run a crash scenario to trigger 5s pre + 5s post capture.</div>
+        </div>
+        <div class="ev-meta">
+          <div><b>Purpose:</b> <span id="evPurpose">EMERGENCY_CRASH_DISPATCH_108_112</span></div>
+          <div><b>Blurred Regions:</b> <span id="evRegions">0</span></div>
+          <div><b>Auto-Purge TTL:</b> <span id="evPurge">—</span></div>
+          <div><b>SHA-256 Seal:</b> <code id="evHash" class="hash-box">—</code></div>
+          <div class="hint">Enforcement deadline: May 13, 2027 (private/PPP concessionaires non-exempt under Sec. 7).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simulated IN865 LoRa Packet Inspector -->
+    <section class="card span-2">
+      <div class="card-head">
+        <h2>Simulated IN865 SX1262 LoRa Packet (24 Bytes)</h2>
+        <div class="ctrl-group">
+          <button id="toggleLinkBtn" class="btn btn-sm">Link: UP</button>
+          <button id="flushLoraBtn" class="btn btn-sm">Flush Queue (<span id="loraPending">0</span>)</button>
+        </div>
+      </div>
+      <div class="hex-box" id="loraHex">NO PACKET SENT YET</div>
+      <div class="mini-kv" id="loraDecoded">
+        <span>CRC-16: <b>—</b></span>
+        <span>Band: <b>IN865 865–868 MHz (500 mW e.r.p. w/ APC)</b></span>
+        <span>Status: <b>IDLE</b></span>
+      </div>
+      <details>
+        <summary>View iRAD / eDAR Draft JSON Payload</summary>
+        <pre id="iradJson" class="json-box">{}</pre>
+      </details>
+    </section>
+
+    <!-- DPDP Rule 6 Append-Only Audit Log -->
+    <section class="card span-3">
+      <div class="card-head">
+        <h2>DPDP Rule 6 Append-Only 1-Year Audit Log (Hash-Chained JSONL)</h2>
+        <div class="ctrl-group">
+          <span class="small-tag" id="auditChainTag">UNCHECKED</span>
+          <button id="verifyAuditBtn" class="btn btn-sm">Verify SHA-256 Chain</button>
+        </div>
+      </div>
+      <div class="audit-wrap">
+        <table class="tbl" id="auditTable">
+          <thead><tr><th>Seq</th><th>UTC Timestamp</th><th>Action</th><th>Event ID</th><th>Entry Hash (prev &rarr; hash)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    EchoNet-X v2 &bull; PanIIT Odisha Summit 2027 (Road Safety Innovation Challenge) &bull;
+    Hardware radio &amp; IMU telemetry simulated on laptop/RPi 4 &bull; Zero copyrighted media bundled.
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

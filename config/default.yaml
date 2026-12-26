@@ -1,0 +1,89 @@
+# EchoNet-X v2 — Default Field-Node & PoC Configuration
+# Target: Non-ATMS State Highways, Rural District Blackspots & Legacy Panchayat DVRs (Odisha / Khurda Corridor)
+
+node:
+  node_id: 1042
+  site_name: "Khurda SH-1 / NH-16 Feeder Blackspot (Demo Pole #12)"
+  chainage_km: "NH-16 km 391.4 (Khurda Bypass Feeder)"
+  # Fixed-pole static flash-stored coordinates (replaces wasteful pole GPS module)
+  latitude: 20.182500
+  longitude: 85.616400
+  dvr_source_type: "SIMULATED_LEGACY_DVR"
+  owner_track: "DISTRICT_ROAD_SAFETY_COMMITTEE_ODISHA"
+
+video:
+  fps: 10
+  width: 480
+  height: 270
+  # Ring buffer window: 5s pre + 5s post = 10s RAM-only rolling buffer
+  pre_event_sec: 5.0
+  post_event_sec: 5.0
+
+audio:
+  sample_rate: 16000
+  chunk_sec: 0.1
+  # INMP441 AOP is ~120 dB SPL; digital saturation proxy triggers clipping guard
+  clip_threshold: 0.96
+  clip_fraction_flag: 0.015
+  clip_consecutive_flag: 6
+  checkpoint_path: null  # Optional fine-tuned MIVIA-AED-ROAD / AudioSet checkpoint path
+
+camera_health:
+  blur_good_laplacian: 140.0
+  blur_bad_laplacian: 18.0
+  glare_sat_threshold: 245
+  glare_bad_fraction: 0.20
+  low_light_bad_luma: 28.0
+  low_light_good_luma: 85.0
+  haze_bad_contrast: 18.0
+  haze_good_contrast: 55.0
+  degraded_visibility_threshold: 55.0
+  frozen_frame_count: 4
+  pole_tilt_alert_deg: 15.0
+
+vision:
+  # Post-event stopped-wreckage dwell check suppresses bumps, horns, and near-misses
+  dwell_threshold_sec: 1.5
+  # Wide-angle CCTV cars occupy ~2-6% of frame pixels; calibrated from frame-diff measurements
+  stationary_motion_ratio: 0.012
+  collision_motion_spike: 0.035
+  decel_drop_ratio: 0.55
+
+fusion:
+  mode: "auto_health_gated"  # "auto_health_gated" or "manual"
+  base_weights:
+    vision: 0.48
+    audio: 0.34
+    imu: 0.18
+  verify_threshold: 0.36
+  dispatch_108_threshold: 0.56
+  multi_unit_critical_threshold: 0.76
+  min_audio_for_rescue: 0.42
+  min_imu_for_rescue: 0.55
+
+privacy:
+  # DPDP Rules 2025 (enforcement deadline May 13, 2027)
+  runtime_dir: "runtime"
+  evidence_retention_days: 30
+  audit_retention_days: 365  # Rule 6: 1-year append-only audit log
+  blur_kernel_size: 25
+  purpose_code: "EMERGENCY_CRASH_DISPATCH_108_112"
+  dpdp_notice_ref: "DPDP Rules 2025 (Enforced May 13, 2027) — Non-Exempt PPP/Private Concessionaires"
+
+transport:
+  # Hardware radio is SIMULATED in this laptop/RPi4 software PoC
+  simulated: true
+  lora_band: "IN865"
+  lora_freq_range_mhz: "865.0-868.0"
+  lora_tx_limit: "500 mW e.r.p. (Table II GSR, APC required)"
+  packet_size_bytes: 24
+  queue_file: "runtime/lora_queue.jsonl"
+  link_up: true
+
+trauma:
+  facilities_file: "echonet_x/data/odisha_khurda_facilities.json"
+  golden_hour_min: 60.0
+  # Road speed baselines (km/h) for Odisha SH/NH rural ambulance routing
+  speed_kmh_clear: 48.0
+  speed_kmh_night: 38.0
+  speed_kmh_rain_fog: 28.0

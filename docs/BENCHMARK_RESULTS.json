@@ -1,0 +1,332 @@
+{
+  "generated_utc": "2026-12-23T15:39:04Z",
+  "note": "Measured strictly on EchoNet-X v2 procedural synthetic scenarios (NOT real-world DoTA/IDD/MIVIA footage). Real-world night, monsoon, and mixed Indian traffic accuracy WILL be lower and must be re-evaluated with licensed local field clips before deployment.",
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "total_runs": 60,
+  "total_frames_processed": 4800,
+  "latency_ms": {
+    "mean": 10.11,
+    "p95": 18.16,
+    "max": 98.4
+  },
+  "peak_python_tracemalloc_mb": 35.22,
+  "dispatch_tier_metrics": {
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "tn": 30,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_alarms_per_hr_equiv": 0.0
+  },
+  "verify_or_above_metrics": {
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "tn": 30,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_alarms_per_hr_equiv": 0.0
+  },
+  "per_scenario": {
+    "clean_daylight_crash": {
+      "title": "Clean Daylight Crash (TP)",
+      "ground_truth_crash": true,
+      "weather_condition": "clear",
+      "n_runs": 5,
+      "dispatch_accuracy": 1.0,
+      "verify_or_above_accuracy": 1.0,
+      "mean_peak_conf": 0.74,
+      "min_vis_score_mean": 98.9,
+      "peak_tiers": [
+        "DISPATCH_108",
+        "DISPATCH_108",
+        "DISPATCH_108",
+        "DISPATCH_108",
+        "DISPATCH_108"
+      ],
+      "any_clipped": false,
+      "any_frozen": false,
+      "any_degraded": false,
+      "any_dwell": true,
+      "fusion_modes": [
+        "MULTIMODAL_BALANCED"
+      ]
+    },
+    "pitch_black_night_crash": {
+      "title": "Pitch-Black Rural Night Crash (TP)",
+      "ground_truth_crash": true,
+      "weather_condition": "night",
+      "n_runs": 5,
+      "dispatch_accuracy": 1.0,
+      "verify_or_above_accuracy": 1.0,
+      "mean_peak_conf": 1.0,
+      "min_vis_score_mean": 12.0,
+      "peak_tiers": [
+        "MULTI_UNIT_CRITICAL",
+        "MULTI_UNIT_CRITICAL",
+        "MULTI_UNIT_CRITICAL",
+        "MULTI_UNIT_CRITICAL",
+        "MULTI_UNIT_CRITICAL"
+      ],
+      "any_clipped": false,
+      "any_frozen": false,
+      "any_degraded": true,
+      "any_dwell": false,
+      "fusion_modes": [
+        "AUDIO_IMU_RESCUE"
+      ]
+    },
+    "headlight_glare_crash": {
+      "title": "High-Beam Headlight Glare Crash (TP)",
+      "ground_truth_crash": true,
+      "weather_condition": "night",
+      "n_runs": 5,
+      "dispatch_accuracy": 1.0,
+      "verify_or_above_accuracy": 1.0,
+      "mean_peak_conf": 0.95,
+      "min_vis_score_mean": 38.0,
+      "peak_tiers": [
+        "MULTI_UNIT_CRITICAL",
+        "MULTI_UNIT_CRITICAL",
+        "MULTI_UNIT_CRITICAL",
+        "MULTI_UNIT_CRITICAL",
+        "MULTI_UNIT_CRITICAL"
+      ],
+      "any_clipped": false,
+      "any_frozen": false,
+      "any_degraded": true,
+      "any_dwell": false,
+      "fusion_modes": [
+        "AUDIO_IMU_RESCUE"
+      ]
+    },
+    "monsoon_rain_fog_crash": {
+      "title": "Heavy Monsoon Rain & Fog Crash (TP)",
+      "ground_truth_crash": true,
+      "weather_condition": "rain_fog",
+      "n_runs": 5,
+      "dispatch_accuracy": 1.0,
+      "verify_or_above_accuracy": 1.0,
+      "mean_peak_conf": 0.95,
+      "min_vis_score_mean": 45.0,
+      "peak_tiers": [
+        "MULTI_UNIT_CRITICAL",
+        "MULTI_UNIT_CRITICAL",
+        "MULTI_UNIT_CRITICAL",
+        "MULTI_UNIT_CRITICAL",
+        "MULTI_UNIT_CRITICAL"
+      ],
+      "any_clipped": false,
+      "any_frozen": false,
+      "any_degraded": true,
+      "any_dwell": false,
+      "fusion_modes": [
+        "AUDIO_IMU_RESCUE"
+      ]
+    },
+    "frozen_camera_crash": {
+      "title": "Frozen Legacy DVR/RTSP Feed Crash (TP)",
+      "ground_truth_crash": true,
+      "weather_condition": "clear",
+      "n_runs": 5,
+      "dispatch_accuracy": 1.0,
+      "verify_or_above_accuracy": 1.0,
+      "mean_peak_conf": 1.0,
+      "min_vis_score_mean": 0.0,
+      "peak_tiers": [
+        "MULTI_UNIT_CRITICAL",
+        "MULTI_UNIT_CRITICAL",
+        "MULTI_UNIT_CRITICAL",
+        "MULTI_UNIT_CRITICAL",
+        "MULTI_UNIT_CRITICAL"
+      ],
+      "any_clipped": false,
+      "any_frozen": true,
+      "any_degraded": true,
+      "any_dwell": false,
+      "fusion_modes": [
+        "AUDIO_IMU_RESCUE",
+        "MULTIMODAL_BALANCED"
+      ]
+    },
+    "clipped_audio_crash": {
+      "title": "Clipped 120 dB SPL Audio Crash (TP)",
+      "ground_truth_crash": true,
+      "weather_condition": "clear",
+      "n_runs": 5,
+      "dispatch_accuracy": 1.0,
+      "verify_or_above_accuracy": 1.0,
+      "mean_peak_conf": 0.651,
+      "min_vis_score_mean": 98.9,
+      "peak_tiers": [
+        "DISPATCH_108",
+        "DISPATCH_108",
+        "DISPATCH_108",
+        "DISPATCH_108",
+        "DISPATCH_108"
+      ],
+      "any_clipped": true,
+      "any_frozen": false,
+      "any_degraded": false,
+      "any_dwell": true,
+      "fusion_modes": [
+        "MULTIMODAL_BALANCED",
+        "VISION_LED_CLIPPED_AUDIO"
+      ]
+    },
+    "hard_neg_air_horn": {
+      "title": "Hard Negative: Passing Air Horn (TN)",
+      "ground_truth_crash": false,
+      "weather_condition": "clear",
+      "n_runs": 5,
+      "dispatch_accuracy": 1.0,
+      "verify_or_above_accuracy": 1.0,
+      "mean_peak_conf": 0.012,
+      "min_vis_score_mean": 97.2,
+      "peak_tiers": [
+        "NORMAL",
+        "NORMAL",
+        "NORMAL",
+        "NORMAL",
+        "NORMAL"
+      ],
+      "any_clipped": false,
+      "any_frozen": false,
+      "any_degraded": false,
+      "any_dwell": false,
+      "fusion_modes": [
+        "MULTIMODAL_BALANCED"
+      ]
+    },
+    "hard_neg_pothole_bump": {
+      "title": "Hard Negative: Pothole / Speed-Bump Thud (TN)",
+      "ground_truth_crash": false,
+      "weather_condition": "clear",
+      "n_runs": 5,
+      "dispatch_accuracy": 1.0,
+      "verify_or_above_accuracy": 1.0,
+      "mean_peak_conf": 0.349,
+      "min_vis_score_mean": 97.1,
+      "peak_tiers": [
+        "NORMAL",
+        "NORMAL",
+        "NORMAL",
+        "NORMAL",
+        "NORMAL"
+      ],
+      "any_clipped": false,
+      "any_frozen": false,
+      "any_degraded": false,
+      "any_dwell": true,
+      "fusion_modes": [
+        "MULTIMODAL_BALANCED"
+      ]
+    },
+    "hard_neg_hard_brake": {
+      "title": "Hard Negative: Hard Braking Near-Miss (TN)",
+      "ground_truth_crash": false,
+      "weather_condition": "clear",
+      "n_runs": 5,
+      "dispatch_accuracy": 1.0,
+      "verify_or_above_accuracy": 1.0,
+      "mean_peak_conf": 0.213,
+      "min_vis_score_mean": 97.1,
+      "peak_tiers": [
+        "NORMAL",
+        "NORMAL",
+        "NORMAL",
+        "NORMAL",
+        "NORMAL"
+      ],
+      "any_clipped": false,
+      "any_frozen": false,
+      "any_degraded": false,
+      "any_dwell": false,
+      "fusion_modes": [
+        "MULTIMODAL_BALANCED"
+      ]
+    },
+    "normal_traffic_day": {
+      "title": "Normal Clear Daylight Traffic (TN)",
+      "ground_truth_crash": false,
+      "weather_condition": "clear",
+      "n_runs": 5,
+      "dispatch_accuracy": 1.0,
+      "verify_or_above_accuracy": 1.0,
+      "mean_peak_conf": 0.024,
+      "min_vis_score_mean": 97.4,
+      "peak_tiers": [
+        "NORMAL",
+        "NORMAL",
+        "NORMAL",
+        "NORMAL",
+        "NORMAL"
+      ],
+      "any_clipped": false,
+      "any_frozen": false,
+      "any_degraded": false,
+      "any_dwell": false,
+      "fusion_modes": [
+        "MULTIMODAL_BALANCED"
+      ]
+    },
+    "clipped_non_crash_horn": {
+      "title": "Hard Edge Case: Clipped Horn/Backfire (TN)",
+      "ground_truth_crash": false,
+      "weather_condition": "clear",
+      "n_runs": 5,
+      "dispatch_accuracy": 1.0,
+      "verify_or_above_accuracy": 1.0,
+      "mean_peak_conf": 0.012,
+      "min_vis_score_mean": 97.2,
+      "peak_tiers": [
+        "NORMAL",
+        "NORMAL",
+        "NORMAL",
+        "NORMAL",
+        "NORMAL"
+      ],
+      "any_clipped": true,
+      "any_frozen": false,
+      "any_degraded": false,
+      "any_dwell": false,
+      "fusion_modes": [
+        "MULTIMODAL_BALANCED",
+        "VISION_LED_CLIPPED_AUDIO"
+      ]
+    },
+    "stopped_bus_no_crash": {
+      "title": "Hard Negative: Stopped Bus at Stand (TN)",
+      "ground_truth_crash": false,
+      "weather_condition": "clear",
+      "n_runs": 5,
+      "dispatch_accuracy": 1.0,
+      "verify_or_above_accuracy": 1.0,
+      "mean_peak_conf": 0.024,
+      "min_vis_score_mean": 98.8,
+      "peak_tiers": [
+        "NORMAL",
+        "NORMAL",
+        "NORMAL",
+        "NORMAL",
+        "NORMAL"
+      ],
+      "any_clipped": false,
+      "any_frozen": false,
+      "any_degraded": false,
+      "any_dwell": false,
+      "fusion_modes": [
+        "MULTIMODAL_BALANCED"
+      ]
+    }
+  }
+}

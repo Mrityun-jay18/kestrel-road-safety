@@ -1,0 +1,114 @@
+{
+  "metadata": {
+    "corridor": "Khurda / Bhubaneswar NH-16 & State Highway Feeder Corridor (Odisha)",
+    "verification_status": "ILLUSTRATIVE_OFFLINE_SEED",
+    "disclaimer": "Approximate public facility coordinates and capability tiers for offline Golden-Hour triage readiness demo only. Live bed, ICU, CT, blood-bank, and OT availability are NOT connected and MUST be verified via 108/e-Sanjeevani/State Health dispatch API prior to deployment.",
+    "state_reference_2024": {
+      "odisha_accidents": 12375,
+      "odisha_deaths": 6142,
+      "odisha_severity_per_100": 49.6,
+      "india_severity_per_100": 36.3,
+      "khurda_accidents": 1189,
+      "khurda_deaths": 374,
+      "mou_reference": "CoERS (IIT Madras) – Government of Odisha MoU, 23 Dec 2024"
+    }
+  },
+  "facilities": [
+    {
+      "id": "OD-KH-AIIMS-01",
+      "name": "AIIMS Bhubaneswar — Trauma & Emergency",
+      "type": "TRAUMA_CENTER_LEVEL_1",
+      "tier_rank": 1,
+      "road_class": "NH",
+      "latitude": 20.2314,
+      "longitude": 85.7753,
+      "capabilities": ["neurosurgery", "ct_scan_24x7", "blood_bank", "icu", "ortho_trauma", "stabilization"],
+      "live_bed_status": "NOT_CONNECTED_VERIFY_VIA_108",
+      "contact_channel": "108 / 112 / Institutional Trauma Desk (Verify Live)"
+    },
+    {
+      "id": "OD-KH-DHH-02",
+      "name": "District Headquarters Hospital (DHH), Khurda",
+      "type": "DISTRICT_HOSPITAL_TRAUMA_LEVEL_2_PROXY",
+      "tier_rank": 2,
+      "road_class": "SH",
+      "latitude": 20.1818,
+      "longitude": 85.6227,
+      "capabilities": ["emergency_ot", "blood_bank", "x_ray", "stabilization", "oxygen"],
+      "live_bed_status": "NOT_CONNECTED_VERIFY_VIA_108",
+      "contact_channel": "108 / 112 District Control (Verify Live)"
+    },
+    {
+      "id": "OD-KH-CAP-03",
+      "name": "Capital Hospital, Bhubaneswar",
+      "type": "DISTRICT_HOSPITAL_TRAUMA_LEVEL_2",
+      "tier_rank": 2,
+      "road_class": "NH",
+      "latitude": 20.2587,
+      "longitude": 85.8266,
+      "capabilities": ["ct_scan_24x7", "blood_bank", "emergency_ot", "icu", "stabilization"],
+      "live_bed_status": "NOT_CONNECTED_VERIFY_VIA_108",
+      "contact_channel": "108 / 112 State Control (Verify Live)"
+    },
+    {
+      "id": "OD-KH-JAT-04",
+      "name": "Community Health Centre (CHC), Jatni",
+      "type": "CHC_STABILIZATION",
+      "tier_rank": 3,
+      "road_class": "SH",
+      "latitude": 20.1636,
+      "longitude": 85.7069,
+      "capabilities": ["stabilization", "first_aid", "oxygen", "referral_108"],
+      "live_bed_status": "NOT_CONNECTED_VERIFY_VIA_108",
+      "contact_channel": "108 Rural Feeder Dispatch (Verify Live)"
+    },
+    {
+      "id": "OD-KH-TAN-05",
+      "name": "Community Health Centre (CHC), Tangi",
+      "type": "CHC_STABILIZATION",
+      "tier_rank": 3,
+      "road_class": "NH",
+      "latitude": 19.9278,
+      "longitude": 85.3917,
+      "capabilities": ["stabilization", "first_aid", "oxygen", "referral_108"],
+      "live_bed_status": "NOT_CONNECTED_VERIFY_VIA_108",
+      "contact_channel": "108 / NHAI-1033 NH-16 Patrol (Verify Live)"
+    },
+    {
+      "id": "OD-KH-BAL-06",
+      "name": "Community Health Centre (CHC), Balugaon",
+      "type": "CHC_STABILIZATION",
+      "tier_rank": 3,
+      "road_class": "NH",
+      "latitude": 19.7495,
+      "longitude": 85.2072,
+      "capabilities": ["stabilization", "first_aid", "oxygen", "referral_108"],
+      "live_bed_status": "NOT_CONNECTED_VERIFY_VIA_108",
+      "contact_channel": "108 / NHAI-1033 NH-16 Patrol (Verify Live)"
+    },
+    {
+      "id": "OD-KH-PHC-07",
+      "name": "Primary Health Centre (PHC), Jankia / NH-16 Feeder",
+      "type": "PHC_FIRST_AID",
+      "tier_rank": 4,
+      "road_class": "SH",
+      "latitude": 20.0680,
+      "longitude": 85.5190,
+      "capabilities": ["first_aid", "basic_bleed_control", "referral_108"],
+      "live_bed_status": "NOT_CONNECTED_VERIFY_VIA_108",
+      "contact_channel": "108 Local Stabilization Point (Verify Live)"
+    },
+    {
+      "id": "OD-CT-SCB-08",
+      "name": "SCB Medical College & Hospital, Cuttack",
+      "type": "TERTIARY_TRAUMA_LEVEL_1",
+      "tier_rank": 1,
+      "road_class": "NH",
+      "latitude": 20.4718,
+      "longitude": 85.8886,
+      "capabilities": ["neurosurgery", "ct_scan_24x7", "blood_bank", "icu", "ortho_trauma", "burns", "stabilization"],
+      "live_bed_status": "NOT_CONNECTED_VERIFY_VIA_108",
+      "contact_channel": "108 / 112 Tertiary Referral (Verify Live)"
+    }
+  ]
+}
