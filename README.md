@@ -130,12 +130,12 @@ All current metrics are from **synthetic tests only — not field validation on 
 
 **Team Battleworld Tetras**
 
-| Member | Role | Responsibility |
+| Member | Role | Work |
 |---|---|---|
-| **Mrityun Jay G** | **Team Lead & Hardware Systems Engineer** | Hardware architecture, Pi 4 setup, telemetry, reliability, radio compliance, BOM |
-| **Girish M** | **Firmware & RF Telemetry Developer** | `ESP32-S3` firmware, sensors, power, LoRa, DVR integration, enclosure |
-| **Arun Kumar PV** | **Dashboard & Privacy Engineering Lead** | Web dashboard, operator review UI, DPDP privacy & audit-chain design |
-| **Abishek Mathivanan** | **AI/ML & Backend Systems Engineer** | Fusion pipeline, ML severity, Dijkstra routing, backend, evaluation |
+| **Mrityun Jay G** | **Team Lead & Hardware** | Hardware setup, Pi 4, radio compliance, parts list |
+| **Girish M** | **Firmware & Sensors** | `ESP32-S3`, sensors, power, LoRa |
+| **Arun Kumar PV** | **Dashboard & Privacy** | Web dashboard, review screen, privacy logs |
+| **Abishek Mathivanan** | **AI, Routing & Backend** | Fusion, severity model, Dijkstra routing, backend |
 
 ---
 

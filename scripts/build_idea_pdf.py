@@ -522,10 +522,10 @@ def build_pdf() -> Path:
     team_header = Paragraph("<b>TEAM BATTLEWORLD TETRAS — MEMBERS &amp; ROLES</b>", st["kicker"])
     story.append(team_header)
     cover_team_rows = [
-        ["Mrityun Jay G", "Team Lead & Hardware Systems Engineer"],
-        ["Girish M", "Firmware & RF Telemetry Developer"],
-        ["Arun Kumar PV", "Dashboard & Privacy Engineering Lead"],
-        ["Abishek Mathivanan", "AI/ML & Backend Systems Engineer"],
+        ["Mrityun Jay G", "Team Lead & Hardware"],
+        ["Girish M", "Firmware & Sensors"],
+        ["Arun Kumar PV", "Dashboard & Privacy"],
+        ["Abishek Mathivanan", "AI, Routing & Backend"],
     ]
     cover_team = Table(
         [[Paragraph(f"<b>{n}</b>", st["small_light_bold"]), Paragraph(r, st["small_light"])] for n, r in cover_team_rows],
@@ -1134,10 +1134,10 @@ def build_pdf() -> Path:
 
     story.append(Paragraph("Team Members & Roles", st["h2"]))
     team_rows = [
-        ["Mrityun Jay G", "Team Lead & Hardware Systems Engineer", "Team coordination, hardware architecture, Raspberry Pi 4 secondary edge setup, IoT telemetry, watchdog reliability, WPC IN865 compliance & BOM validation."],
-        ["Girish M", "Firmware & RF Telemetry Developer", "ESP32-S3 firmware, sensor interfacing (INMP441, MPU6050, LD2410), power/brownout design, SX1262 IN865 LoRa, DVR integration & IP65 enclosure."],
-        ["Arun Kumar PV", "Dashboard & Privacy Engineering Lead", "Web dashboard, operator review UI, DPDP Rules 2025 edge privacy workflows & SHA-256 hash-chained audit design."],
-        ["Abishek Mathivanan", "AI/ML & Backend Systems Engineer", "Health-gated fusion pipeline, ML severity classifier, Dijkstra hospital routing, FastAPI backend & benchmark evaluation."],
+        ["Mrityun Jay G", "Team Lead & Hardware", "Team coordination, hardware setup, Raspberry Pi 4 edge node, radio compliance & parts list."],
+        ["Girish M", "Firmware & Sensors", "ESP32-S3 code, sensors (mic, IMU, radar), power, LoRa, DVR tap & enclosure."],
+        ["Arun Kumar PV", "Dashboard & Privacy", "Web dashboard, operator review screen, face/plate blurring & audit logs."],
+        ["Abishek Mathivanan", "AI, Routing & Backend", "Crash fusion, severity model, Dijkstra routing, backend & testing."],
     ]
     story.append(
         styled_table(
